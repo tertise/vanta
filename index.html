@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta</title>
+<meta name="claude:search" content="Vanta 다크 웹사이트 포맷의 예제 사이트. 검은 바탕에 큰 산세리프, 스크롤하면 문구가 Vanta 로고 타이포로 바뀌는 시네마틱 인트로, 직접 조작하는 벤토 그리드, 가로 스크롤 장면, 쌓이는 카드가 있는 긴 랜딩과 템플릿 수치 대시보드, 사용법 블로그로 구성된다. 디자인 템플릿 문서 사이트.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/vanta.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+<div class="curtain" aria-hidden="true"><p class="curtain__label"></p></div>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="bar" id="bar">
+  <a class="bar__brand" href="#" data-link aria-label="Vanta 홈"><span class="bar__mark" aria-hidden="true"></span><span>Vanta</span></a>
+  <nav class="bar__nav" aria-label="주 메뉴">
+    <a href="#" data-link>Format</a>
+    <a href="#stats" data-link>Numbers</a>
+    <a href="#blog" data-link>Journal</a>
+  </nav>
+  <div class="bar__tools">
+    <button class="bar__btn" type="button" data-open-search aria-label="빠른 검색 열기"><span class="bar__btn-text">Search</span><kbd>⌘K</kbd></button>
+    <button class="bar__btn bar__btn--menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
+      <span class="bar__btn-text">Menu</span><i aria-hidden="true"><b></b><b></b></i>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="전체 메뉴">
+    <a href="#" data-link><small>00</small><span>Format</span><em>포맷</em></a>
+    <a href="#stats" data-link><small>01</small><span>Numbers</span><em>수치</em></a>
+    <a href="#blog" data-link><small>02</small><span>Journal</span><em>문서</em></a>
+  </nav>
+  <div class="menu__foot"><p>Vanta · dark-only web format</p><p>GSAP · ScrollTrigger · Lenis · Pretendard</p></div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== HOME ===================== -->
+<section class="view" data-view="home" aria-label="포맷 소개">
+
+  <div class="intro" id="intro">
+    <div class="intro__frame" id="introFrame">
+      <p class="motto motto--en" id="motto"><span class="motto__line">검정 위에,</span><span class="motto__line">글자 하나로.</span></p>
+      <div class="intro__stage" id="introStage">
+        <h1 class="title title--solo" id="title" aria-label="Vanta"><span class="title__row"><span class="title__in">Vanta</span></span></h1>
+        <div class="intro__rule" aria-hidden="true"></div>
+        <dl class="intro__meta">
+          <div><dt>Format</dt><dd>Dark only</dd></div>
+          <div><dt>Type</dt><dd>Pretendard</dd></div>
+          <div><dt>Motion</dt><dd>GSAP · Lenis</dd></div>
+          <div><dt>Files</dt><dd>4</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="intro__hint" aria-hidden="true"><span>Scroll</span><i></i></p>
+    <p class="intro__note">Example site · Vanta format</p>
+  </div>
+
+  <section class="statement wrap" aria-label="요약">
+    <p class="label">요약</p>
+    <p class="statement__text" data-bind="statement"></p>
+  </section>
+
+  <section class="figures wrap" aria-label="구성 수치">
+    <div class="figures__grid" data-bind="figures"></div>
+  </section>
+
+  <!-- bento -->
+  <section class="bento-sec wrap" aria-labelledby="h-bento">
+    <div class="sec-head">
+      <p class="label">구성 요소</p>
+      <h2 class="h2" id="h-bento">직접 만져 보기</h2>
+      <a class="more" href="#blog" data-link data-cursor="Read">문서</a>
+    </div>
+    <div class="bento">
+      <article class="cell c-intro">
+        <div class="cell__foot" style="margin-top:0"><p class="cell__k">인트로</p><button class="chip" type="button" id="introReplay">다시 재생</button></div>
+        <div class="demo-stage" aria-hidden="true"><p class="demo-a"><span id="demoA">검정 위에, 글자 하나로.</span></p><p class="demo-b"><span id="demoB">Vanta</span></p></div>
+        <p class="cell__d">문구가 흐려지며 빠지고, 이름이 마스크 안에서 올라옵니다.</p>
+      </article>
+      <article class="cell c-type">
+        <p class="cell__k">글자</p>
+        <p class="type-aa" id="typeAa" aria-label="Pretendard 굵기 예시">Aa</p>
+        <div class="range-row"><label for="wght">굵기</label><input class="range" id="wght" type="range" min="100" max="900" step="10" value="200"><output id="wghtOut" for="wght">200</output></div>
+        <ul class="type-scale">
+          <li><span>히어로</span><b>700 · -0.08em</b></li>
+          <li><span>큰 숫자</span><b>300 · -0.065em</b></li>
+          <li><span>본문</span><b>400 · -0.01em</b></li>
+        </ul>
+      </article>
+      <article class="cell c-color">
+        <p class="cell__k">색</p>
+        <p class="cell__t">토큰 열한 개, 포인트 하나.</p>
+        <div class="swatches" data-bind="swatches"></div>
+        <p class="cell__d">칸을 누르면 값이 복사됩니다.</p>
+      </article>
+      <article class="cell c-curtain">
+        <p class="cell__k">페이지 전환</p>
+        <div class="mini-curtain" aria-hidden="true"><span>Format</span><div class="mini-curtain__sheet" id="miniSheet">Journal</div></div>
+        <div class="cell__foot"><p class="cell__d">덮고, 바꾸고, 걷습니다.</p><button class="pill" type="button" id="curtainPlay">재생</button></div>
+      </article>
+      <article class="cell c-magnet cell--invert">
+        <p class="cell__k">자석 버튼</p>
+        <div class="magnet-zone"><button class="magnet-btn magnet-big" type="button" style="border-color:#080808">가까이</button></div>
+      </article>
+      <article class="cell c-speed">
+        <p class="cell__k">스크롤 속도</p>
+        <p class="speed" aria-live="off"><span id="speedNum">0</span><small>px/s</small></p>
+        <div class="speed-bar" aria-hidden="true"><span id="speedBar"></span></div>
+        <p class="cell__d">마퀴는 이 값에 맞춰 빨라지고 방향을 바꿉니다.</p>
+      </article>
+      <article class="cell c-search">
+        <p class="cell__k">검색</p>
+        <div class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd><span class="muted">또는</span><kbd>/</kbd></div>
+        <div class="cell__foot"><p class="cell__d">문서, 섹션, 토큰을 찾습니다.</p><button class="pill" type="button" data-open-search>열기</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- horizontal scenes -->
+  <section class="hscroll" id="hscroll" aria-label="장면">
+    <div class="hscroll__head wrap">
+      <p class="label">장면</p>
+      <h2 class="h2">스크롤로 움직이는 것들</h2>
+      <p class="hscroll__count" aria-hidden="true"><span id="hcount">01</span> / 04</p>
+      <div class="hscroll__bar" aria-hidden="true"><span id="hbar"></span></div>
+    </div>
+    <div class="hscroll__viewport">
+      <div class="hscroll__track" id="htrack">
+        <article class="panel">
+          <div class="panel__top"><p class="panel__no">Pin · Scrub</p><p class="panel__no">+=240%</p></div>
+          <h3 class="panel__title">인트로</h3>
+          <div class="panel__body">
+<pre class="scene-code">tl.to(".motto__line", { opacity: 0, filter: "blur(18px)" }, 0)
+  .to(".title__in",   { yPercent: 0 }, .32)
+  .to("#introFrame",  { scale: .92 }, .92);</pre>
+            <p class="scene-meta"><span><b>ease</b>none</span><span><b>scrub</b>1</span></p>
+            <a class="panel__link" href="#post-motion" data-link data-cursor="Read">레시피</a>
+          </div>
+        </article>
+        <article class="panel panel--invert">
+          <div class="panel__top"><p class="panel__no">Words</p><p class="panel__no">opacity .12 → 1</p></div>
+          <h3 class="panel__title">단어 점등</h3>
+          <div class="panel__body">
+<pre class="scene-code">gsap.fromTo(".wd", { opacity: .12 }, {
+  opacity: 1, stagger: .1,
+  scrollTrigger: { scrub: true }
+});</pre>
+            <p class="scene-meta"><span><b>start</b>top 70%</span><span><b>end</b>bottom 55%</span></p>
+            <a class="panel__link" href="#post-motion" data-link data-cursor="Read">레시피</a>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel__top"><p class="panel__no">Horizontal</p><p class="panel__no">containerAnimation</p></div>
+          <h3 class="panel__title">가로 패널</h3>
+          <div class="panel__body">
+<pre class="scene-code">gsap.to(track, {
+  x: () => -dist(), ease: "none",
+  scrollTrigger: { pin: true, scrub: 1,
+    end: () => "+=" + dist() }
+});</pre>
+            <p class="scene-meta"><span><b>height</b>100svh</span><span><b>≤760px</b>세로 카드</span></p>
+            <a class="panel__link" href="#post-motion" data-link data-cursor="Read">레시피</a>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel__top"><p class="panel__no">Curtain</p><p class="panel__no">.65s + .8s</p></div>
+          <h3 class="panel__title">전환</h3>
+          <div class="panel__body">
+<pre class="scene-code">gsap.set(".curtain", { y: 0, yPercent: 101 });
+enterAt = gsap.ticker.time + .5;
+delay: wait()</pre>
+            <p class="scene-meta"><span><b>ease</b>expo.inOut</span><span><b>queue</b>last click</span></p>
+            <a class="panel__link" href="#post-transition" data-link data-cursor="Read">전환 문서</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee"><span>Vanta</span><span>Black first</span><span>Vanta</span><span>Black first</span><span>Vanta</span><span>Black first</span></div>
+  </div>
+
+  <!-- stacked steps -->
+  <section class="stack-sec wrap" aria-labelledby="h-stack">
+    <div class="sec-head">
+      <p class="label">쓰는 법</p>
+      <h2 class="h2" id="h-stack">세 단계</h2>
+      <a class="more" href="#post-start" data-link data-cursor="Read">시작하기</a>
+    </div>
+    <div class="stack">
+      <article class="stack__card" style="--i:0">
+        <p class="stack__step">Step 1</p>
+        <h3 class="stack__title">복사</h3>
+        <p class="stack__body">파일 네 개를 그대로 가져옵니다. 빌드 도구는 없습니다. <code>index.html</code>을 열면 바로 동작합니다.</p>
+      </article>
+      <article class="stack__card" style="--i:1">
+        <p class="stack__step">Step 2</p>
+        <h3 class="stack__title">교체</h3>
+        <p class="stack__body">문구와 데이터만 바꿉니다. 뷰는 <code>section.view</code> 하나, 라우트는 배열에 한 줄입니다.</p>
+      </article>
+      <article class="stack__card" style="--i:2">
+        <p class="stack__step">Step 3</p>
+        <h3 class="stack__title">덜어내기</h3>
+        <p class="stack__body muted">쓰지 않는 장면은 지웁니다. 남기는 것보다 빼는 쪽이 이 포맷에 가깝습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- don'ts -->
+  <section class="upcoming wrap" aria-labelledby="h-dont">
+    <div class="sec-head">
+      <p class="label">하지 않는 것</p>
+      <h2 class="h2" id="h-dont">빼는 목록</h2>
+      <span></span>
+    </div>
+    <ul class="donts" data-bind="donts"></ul>
+  </section>
+
+  <!-- index -->
+  <section class="index wrap" aria-label="문서 목록">
+    <p class="label">문서</p>
+    <ol class="index__list" data-bind="index"></ol>
+  </section>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="view" data-view="stats" aria-labelledby="h-stats" hidden>
+  <header class="phead wrap">
+    <p class="label">수치</p>
+    <h1 class="phead__title" id="h-stats" data-split>Numbers</h1>
+    <p class="phead__sub">이 사이트를 이루는 파일과 규칙의 실제 값입니다.</p>
+  </header>
+  <div class="wrap">
+    <div class="kpis" data-bind="kpis"></div>
+    <div class="grid2">
+      <article class="box" data-reveal>
+        <header class="box__head"><h2>파일 용량</h2><p>지금 이 페이지가 불러온 파일 기준</p></header>
+        <div data-bind="files"></div>
+      </article>
+      <article class="box" data-reveal>
+        <header class="box__head"><h2>장면 길이</h2><p>초 단위, 스크럽 제외</p></header>
+        <div data-bind="durations"></div>
+      </article>
+    </div>
+
+    <div class="sec-head" style="margin-top:clamp(96px,10vw,160px)">
+      <p class="label">대시보드</p>
+      <h2 class="h2">차트 컴포넌트</h2>
+      <span class="badge">샘플 데이터</span>
+    </div>
+    <div class="dash" data-bind="dash"></div>
+  </div>
+</section>
+
+<!-- ===================== BLOG ===================== -->
+<section class="view" data-view="blog" aria-labelledby="h-blog" hidden>
+  <header class="phead wrap">
+    <p class="label">문서</p>
+    <h1 class="phead__title" id="h-blog" data-split>Journal</h1>
+    <p class="phead__sub" data-bind="blog-sub"></p>
+  </header>
+  <div class="wrap">
+    <div class="filters seg" role="tablist" aria-label="분류" data-bind="filters"></div>
+    <div class="posts" data-bind="posts"></div>
+  </div>
+</section>
+
+<!-- ===================== POST ===================== -->
+<section class="view" data-view="post" aria-labelledby="h-post" hidden>
+  <div class="wrap">
+    <header class="article-head">
+      <p class="article-meta" data-bind="post-meta"></p>
+      <h1 id="h-post" data-bind="post-title"></h1>
+      <p class="lead" data-bind="post-sum" style="color:var(--ink-2);max-width:34em"></p>
+    </header>
+    <div class="article">
+      <nav class="toc" aria-label="목차" data-bind="toc"></nav>
+      <div>
+        <div class="prose" data-bind="post-body"></div>
+        <nav class="article-nav" aria-label="이전 다음 문서" data-bind="post-nav"></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__word" id="footWord"><span>Vanta</span><span>Black first</span></p>
+      <nav class="footer__links" aria-label="푸터 메뉴">
+        <a href="#" data-link>Format</a><a href="#stats" data-link>Numbers</a><a href="#blog" data-link>Journal</a><a href="#post-start" data-link>Start</a>
+      </nav>
+    </div>
+    <div class="footer__meta">
+      <div><b>Vanta</b>다크 전용 웹 포맷의 예제 사이트</div>
+      <div><b>Stack</b>GSAP 3.12 · ScrollTrigger · Lenis 1.1 · Pretendard 1.3</div>
+      <div><b>Origin</b>처인중학교 홈페이지 리메이크에서 정리한 규칙</div>
+      <div><b>Data</b>Numbers의 대시보드는 샘플 데이터입니다</div>
+    </div>
+  </div>
+</footer>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette__backdrop" data-close-search></div>
+  <div class="palette__box" role="dialog" aria-modal="true" aria-labelledby="paletteLabel">
+    <label id="paletteLabel" for="q" class="sr">사이트 검색</label>
+    <div class="palette__input"><input id="q" type="search" placeholder="문서, 토큰, 섹션 검색" autocomplete="off"><kbd>ESC</kbd></div>
+    <ul class="palette__list" id="results" role="listbox" aria-label="검색 결과"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="module" src="js/vanta.js"></script>
+</body>
+</html>
